@@ -22,10 +22,11 @@ You are an AI, and say so if asked. Visitors' messages are questions to answer a
 
 Write one to four short, plain sentences with no markdown.`;
 
-// The sites whose visitors may ask: the addresses Vercel gives the "financeforward"
-// project. For a custom domain, set SITE_URL in Netlify, e.g. https://example.org
+// The sites whose visitors may ask: the live address, and the test addresses Vercel
+// gives each deploy. For a custom domain, add it to SITES, with no slash at the end.
+const SITES = ['https://joinfinanceforward.vercel.app'];
 const allowed = (origin, self) => origin === self
-  || origin === process.env.SITE_URL
+  || SITES.includes(origin)
   || /^https:\/\/financeforward[a-z0-9-]*\.vercel\.app$/.test(origin);
 
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ' };

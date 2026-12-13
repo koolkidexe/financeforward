@@ -252,7 +252,7 @@ textarea { resize: vertical; display: block; }
 .ask-head :focus-visible { outline-color: var(--gold); outline-offset: -3px; }
 .ask-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.1rem; }
 .ask-log:focus-visible { outline-offset: -3px; }
-.ask-note { font-size: .875rem; color: var(--soft); }
+.ask-ideas button:first-child { border-top-color: transparent; }
 .ask-ideas button { display: block; width: 100%; min-height: 44px; padding: .5rem 0; text-align: left; font: 500 1rem/1.4 var(--body); color: inherit; background: none; border: 0; border-top: 1px solid var(--rule); cursor: pointer; }
 .ask-log .ask-q { margin: 1.1rem 0 .4rem; font-weight: 600; }
 .ask-log .ask-a { margin: 0; padding-left: .8rem; border-left: 3px solid var(--gold); white-space: pre-wrap; }
