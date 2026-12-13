@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=30">
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -180,12 +180,9 @@
       </address>
     </div>
 
-    <!-- Built for Netlify Forms. In the Netlify dashboard, turn on form detection under Forms, add an email notification, then redeploy. On any other host, point this at a form service. -->
-    <form class="paper" id="contact" aria-label="Contact" name="contact" method="post" data-netlify="true" netlify-honeypot="website">
-      <input type="hidden" name="form-name" value="contact">
-      <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <p><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
-      <p><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
+    <!-- Opens the visitor's own email app with the message filled in (see script.js). Nothing is stored. -->
+    <form class="paper" id="contact" aria-label="Contact" name="contact" action="mailto:finforwardct@gmail.com" method="post" enctype="text/plain">
+      <p class="wide"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
       <p class="wide"><label for="f-role">I’m a</label>
         <select id="f-role" name="role" required>
           <option value="">Choose one</option>
@@ -195,7 +192,7 @@
           <option>Donor or partner</option>
         </select></p>
       <p class="wide"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" required></textarea></p>
-      <p class="wide send"><button class="btn btn-gold" type="submit">Send message</button></p>
+      <p class="wide send"><button class="btn btn-gold" type="submit">Open in my email</button></p>
       <p class="wide status" role="status"></p>
     </form>
   </div>
@@ -228,7 +225,7 @@
   </div>
 </footer>
 
-<!-- Answers come from netlify/functions/ask.mjs. Hidden until script.js runs. -->
+<!-- Answers come from api/ask.mjs. Hidden until script.js runs. -->
 <button class="ask-open" type="button" aria-expanded="false" aria-controls="ask" hidden>Ask a question</button>
 <div class="ask" id="ask" role="dialog" aria-labelledby="ask-title" hidden>
   <div class="ask-head">
@@ -236,7 +233,7 @@
     <button class="ask-close" type="button">Close</button>
   </div>
   <div class="ask-log" role="log" tabindex="0" aria-label="Questions and answers">
-    <p class="ask-note">You’re talking to an AI, not a person. It answers from this website and can get things wrong. Questions are sent to Anthropic, the company that runs the AI, so leave out personal details.</p>
+    <p class="ask-note">You’re talking to an AI, not a person. It answers from this website and can get things wrong. Questions go through Vercel to Claude, an AI made by Anthropic, so leave out personal details.</p>
     <p class="ask-ideas">
       <button type="button">Who are the sessions for?</button>
       <button type="button">How do I get a workshop at my school?</button>
@@ -250,6 +247,6 @@
   </form>
 </div>
 
-<script src="script.js?v=21"></script>
+<script src="script.js?v=30"></script>
 </body>
 </html>

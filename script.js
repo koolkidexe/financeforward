@@ -142,31 +142,20 @@
     if ([...role.options].some((o) => o.value === asked)) role.value = asked;
     $$('a[data-role]').forEach((a) => a.addEventListener('click', () => { role.value = a.dataset.role; }));
 
-    // Contact form. Says "sent" only when the server accepts it.
+    // Contact form. Opens the visitor's email app with the message written out,
+    // so they press send themselves and replies go straight to them.
     const form = $('form[name="contact"]');
-    const status = $('.status');
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const send = form.querySelector('button');
-      send.disabled = true;
-      status.textContent = 'Sending…';
-      try {
-        const res = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString(),
-        });
-        if (!res.ok) throw new Error(res.status);
-        form.reset();
-        status.textContent = 'Thanks. Your message was sent, and we’ll write back by email.';
-      } catch {
-        status.textContent = 'That didn’t go through, and your message is still here. Please try again, or email finforwardct@gmail.com.';
-      }
-      send.disabled = false;
+      const { name, role: who, message } = Object.fromEntries(new FormData(form));
+      const subject = `Finance Forward website: ${who}`;
+      const body = `${message}\n\n${name}\n${who}`;
+      $('.status').textContent = 'Your email app should open with this message ready to send. If it doesn’t, write to finforwardct@gmail.com.';
+      location.href = `mailto:finforwardct@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
     });
   }
 
-  // Ask panel. Questions go to our own Netlify function, which holds the API key.
+  // Ask panel. Questions go to our own function, api/ask.mjs, which talks to the AI.
   const ask = $('#ask');
   const askOpen = $('.ask-open');
   const askLog = $('.ask-log');

@@ -222,7 +222,6 @@ form .wide { grid-column: 1 / -1; }
 form label { display: block; font-weight: 600; margin-bottom: .4rem; }
 form input:not([type=hidden]), select, textarea { width: 100%; font: 400 1rem/1.5 var(--body); color: var(--navy); background: var(--paper); border: 1px solid var(--field); border-radius: var(--r); padding: .75rem .8rem; min-height: 50px; }
 textarea { resize: vertical; display: block; }
-.trap { position: absolute; left: -9999px; }
 .status:empty { display: none; }
 
 /* Last line on the inner pages */
