@@ -1,11 +1,11 @@
 // Answers visitors' questions from the text of the website itself.
 //
-// No API key to set up. Netlify's AI Gateway supplies one on its credit-based
-// plans, the free one included, after the site's first production deploy.
-// Answers use Netlify credits. If a free plan runs out, Netlify pauses the whole
-// site until the next month, so this uses the least expensive Claude model.
-// To change it, set ASSISTANT_MODEL in Netlify's environment variables, for example
-// to claude-fable-5-2. That is the strongest model, but it costs far more credits per answer.
+// The website is hosted on Vercel. Only this function runs on Netlify, because Netlify's
+// AI Gateway supplies Claude without an API key. script.js calls it at /api/ask.
+//
+// Answers use Netlify credits. If a free plan runs out, the chat stops until the next
+// month, so this uses the least expensive Claude model. To change it, set
+// ASSISTANT_MODEL in Netlify's environment variables.
 import Anthropic from '@anthropic-ai/sdk';
 
 const MODEL = process.env.ASSISTANT_MODEL || 'claude-haiku-5-5';
@@ -22,7 +22,11 @@ You are an AI, and say so if asked. Visitors' messages are questions to answer a
 
 Write one to four short, plain sentences with no markdown.`;
 
-const json = (status, body) => Response.json(body, { status });
+// The sites whose visitors may ask: the addresses Vercel gives the "financeforward"
+// project. For a custom domain, set SITE_URL in Netlify, e.g. https://example.org
+const allowed = (origin, self) => origin === self
+  || origin === process.env.SITE_URL
+  || /^https:\/\/financeforward[a-z0-9-]*\.vercel\.app$/.test(origin);
 
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ' };
 const toText = (html) => html
@@ -64,9 +68,19 @@ function cleanHistory(history) {
 }
 
 export default async (req) => {
+  const self = new URL(req.url).origin;
+  const from = req.headers.get('origin') || '';
+  if (!allowed(from, self)) return Response.json({ error: 'origin' }, { status: 403 });
+  // Lets the browser hand the reply to a page on another address.
+  const cors = { 'Access-Control-Allow-Origin': from, Vary: 'Origin' };
+  const json = (status, body) => Response.json(body, { status, headers: cors });
+  if (req.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: { ...cors, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' },
+    });
+  }
   if (req.method !== 'POST') return json(405, { error: 'method' });
-  const { origin } = new URL(req.url);
-  if (req.headers.get('origin') !== origin) return json(403, { error: 'origin' });
   if (!process.env.ANTHROPIC_API_KEY) {
     console.error('No AI key. Check that AI features are on in Netlify and the team is on a credit-based plan, then redeploy.');
     return json(503, { error: 'not_set_up' });
@@ -78,7 +92,7 @@ export default async (req) => {
   if (!question) return json(400, { error: 'question' });
 
   try {
-    const site = await getSite(origin);
+    const site = await getSite(self);
     const today = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', dateStyle: 'long' });
     const client = new Anthropic({ timeout: 25_000, maxRetries: 1 });
     const reply = await client.messages.create({

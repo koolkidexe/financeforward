@@ -97,7 +97,7 @@
   </div>
 </footer>
 
-<!-- Answers come from api/ask.mjs. Hidden until script.js runs. -->
+<!-- Answers come from netlify/functions/ask.mjs. Hidden until script.js runs. -->
 <button class="ask-open" type="button" aria-expanded="false" aria-controls="ask" hidden>Ask a question</button>
 <div class="ask" id="ask" role="dialog" aria-labelledby="ask-title" hidden>
   <div class="ask-head">
@@ -105,7 +105,7 @@
     <button class="ask-close" type="button">Close</button>
   </div>
   <div class="ask-log" role="log" tabindex="0" aria-label="Questions and answers">
-    <p class="ask-note">You’re talking to an AI, not a person. It answers from this website and can get things wrong. Questions go through Vercel to Claude, an AI made by Anthropic, so leave out personal details.</p>
+    <p class="ask-note">You’re talking to an AI, not a person. It answers from this website and can get things wrong. Questions go to Claude, an AI made by Anthropic, so leave out personal details.</p>
     <p class="ask-ideas">
       <button type="button">Who are the sessions for?</button>
       <button type="button">How do I get a workshop at my school?</button>
@@ -119,6 +119,6 @@
   </form>
 </div>
 
-<script src="script.js?v=30"></script>
+<script src="script.js?v=31"></script>
 </body>
 </html>

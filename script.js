@@ -155,7 +155,8 @@
     });
   }
 
-  // Ask panel. Questions go to our own function, api/ask.mjs, which talks to the AI.
+  // Ask panel. Questions go to netlify/functions/ask.mjs, which runs on Netlify and talks to the AI.
+  const CHAT_URL = 'https://financeforwardnpo.netlify.app/api/ask';
   const ask = $('#ask');
   const askOpen = $('.ask-open');
   const askLog = $('.ask-log');
@@ -200,7 +201,7 @@
     askLog.scrollTop = askLog.scrollHeight;
     askInput.focus();
     try {
-      const res = await fetch('/api/ask', {
+      const res = await fetch(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question, history: history.slice(-6) }),
